@@ -1,38 +1,38 @@
-[debug] [2019-12-27T03:06:33.627Z] ----------------------------------------------------------------------
-[debug] [2019-12-27T03:06:33.629Z] Command:       /usr/local/bin/node /usr/local/bin/firebase serve --only functions,hosting
-[debug] [2019-12-27T03:06:33.629Z] CLI Version:   4.1.1
-[debug] [2019-12-27T03:06:33.629Z] Platform:      darwin
-[debug] [2019-12-27T03:06:33.629Z] Node Version:  v10.13.0
-[debug] [2019-12-27T03:06:33.630Z] Time:          Fri Dec 27 2019 08:36:33 GMT+0530 (India Standard Time)
-[debug] [2019-12-27T03:06:33.630Z] ----------------------------------------------------------------------
+[debug] [2019-12-27T04:39:46.702Z] ----------------------------------------------------------------------
+[debug] [2019-12-27T04:39:46.705Z] Command:       /usr/local/bin/node /usr/local/bin/firebase serve --only functions,hosting
+[debug] [2019-12-27T04:39:46.705Z] CLI Version:   4.1.1
+[debug] [2019-12-27T04:39:46.705Z] Platform:      darwin
+[debug] [2019-12-27T04:39:46.705Z] Node Version:  v10.13.0
+[debug] [2019-12-27T04:39:46.706Z] Time:          Fri Dec 27 2019 10:09:46 GMT+0530 (India Standard Time)
+[debug] [2019-12-27T04:39:46.706Z] ----------------------------------------------------------------------
 [debug] 
-[debug] [2019-12-27T03:06:33.642Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
-[debug] [2019-12-27T03:06:33.642Z] > authorizing via signed-in user
-[debug] [2019-12-27T03:06:33.644Z] >>> HTTP REQUEST GET https://admin.firebase.com/v1/projects/minmukhil-nodeapp  
+[debug] [2019-12-27T04:39:46.720Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2019-12-27T04:39:46.720Z] > authorizing via signed-in user
+[debug] [2019-12-27T04:39:46.723Z] >>> HTTP REQUEST GET https://admin.firebase.com/v1/projects/minmukhil-nodeapp  
  
-[debug] [2019-12-27T03:06:35.490Z] <<< HTTP RESPONSE 200
-[debug] [2019-12-27T03:06:35.491Z] >>> HTTP REQUEST GET https://admin.firebase.com/v1/database/minmukhil-nodeapp/tokens  
+[debug] [2019-12-27T04:39:47.827Z] <<< HTTP RESPONSE 200
+[debug] [2019-12-27T04:39:47.829Z] >>> HTTP REQUEST GET https://admin.firebase.com/v1/database/minmukhil-nodeapp/tokens  
  
-[debug] [2019-12-27T03:06:36.429Z] <<< HTTP RESPONSE 200
-[debug] [2019-12-27T03:06:36.430Z] >>> HTTP REQUEST GET https://cloudresourcemanager.googleapis.com/v1/projects/minmukhil-nodeapp  
+[debug] [2019-12-27T04:39:48.772Z] <<< HTTP RESPONSE 200
+[debug] [2019-12-27T04:39:48.774Z] >>> HTTP REQUEST GET https://cloudresourcemanager.googleapis.com/v1/projects/minmukhil-nodeapp  
  
-[debug] [2019-12-27T03:06:37.945Z] <<< HTTP RESPONSE 200
+[debug] [2019-12-27T04:39:50.222Z] <<< HTTP RESPONSE 200
 [info] 
 [info] === Serving from '/Users/kennedysundar/Documents/GitHub/minmukhil-nodeapp'...
 [info] 
 [info] i  functions: Preparing to emulate functions.
-[debug] [2019-12-27T03:06:38.729Z] Fetching environment
-[debug] [2019-12-27T03:06:38.731Z] >>> HTTP REQUEST GET https://mobilesdk-pa.googleapis.com/v1/projects/333797407477:getServerAppConfig  
+[debug] [2019-12-27T04:39:50.998Z] Fetching environment
+[debug] [2019-12-27T04:39:50.999Z] >>> HTTP REQUEST GET https://mobilesdk-pa.googleapis.com/v1/projects/333797407477:getServerAppConfig  
  
-[debug] [2019-12-27T03:06:38.731Z] >>> HTTP REQUEST GET https://mobilesdk-pa.googleapis.com/v1/projects/333797407477/clients/_:getWebAppConfig  
+[debug] [2019-12-27T04:39:51.000Z] >>> HTTP REQUEST GET https://mobilesdk-pa.googleapis.com/v1/projects/333797407477/clients/_:getWebAppConfig  
  
-[debug] [2019-12-27T03:06:39.000Z] <<< HTTP RESPONSE 200
-[debug] [2019-12-27T03:06:39.000Z] Starting @google-cloud/functions-emulator
-[debug] [2019-12-27T03:06:39.788Z] <<< HTTP RESPONSE 200
+[debug] [2019-12-27T04:39:51.423Z] <<< HTTP RESPONSE 200
+[debug] [2019-12-27T04:39:51.423Z] Starting @google-cloud/functions-emulator
+[debug] [2019-12-27T04:39:51.682Z] <<< HTTP RESPONSE 200
 [info] i  hosting: Serving hosting files from: public
 [info] ✔  hosting: Local server: http://localhost:5000
 
-[debug] [2019-12-27T03:06:40.571Z] Parsing function triggers
+[debug] [2019-12-27T04:39:52.976Z] Parsing function triggers
 [info] ✔  functions: app: http://localhost:5001/minmukhil-nodeapp/us-central1/app
 [info] [hosting] Rewriting /mail to local function app
 [info] [hosting] Rewriting /mail to local function app

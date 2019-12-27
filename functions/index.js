@@ -16,49 +16,46 @@ var url = require('url');
 var app = express();
 //const port = 5000
 
+app.use(cors());
+
 app.use(bodyParser.json()); // support json encoded bodies
 app.use(bodyParser.urlencoded({ extended: true })); // support encoded bodies
-app.use(cors());
 
 app.post('/mail', function (req, res) {
   try{
     res.writeHead(200, {'Content-Type': 'application/json'});
-    //res.end('Hello World!');
 
     var c = req.body;
-
-    //var c = q.query;
     console.log(c);
     //console.log(req);
 
+    var transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: 'minmukhiltechnologies@gmail.com',
+        pass: 'Maya$123'
+      }
+    });
+
+    var mailOptions = {
+      from: 'minmukhiltechnologies@gmail.com',
+      to: 'minmukhiltechnologies@gmail.com',
+      subject: c.subject,
+      text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage : '+c.msg
+    };
+
+    transporter.sendMail(mailOptions, function(error, info){
+      if (error) {
+        console.log(error);
+        res.end('error1 '+error);
+      } else {
+        console.log(info.response);
+        res.end('Email sent: ' + info.response);
+      }
+    });
   }catch(e){
-    res.end("error");
+    res.end("error "+e);
   }
-
-  var transporter = nodemailer.createTransport({
-    service: 'gmail',
-    auth: {
-      user: 'minmukhiltechnologies@gmail.com',
-      pass: 'Maya$123'
-    }
-  });
-
-  var mailOptions = {
-    from: 'minmukhiltechnologies@gmail.com',
-    to: 'arundaniel99@gmail.com',
-    subject: c.subject,
-    text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage : '+c.msg
-  };
-
-  transporter.sendMail(mailOptions, function(error, info){
-    if (error) {
-      console.log(error);
-      res.end('error1 '+error);
-    } else {
-      console.log(info.response);
-      res.end('Email sent: ' + info.response);
-    }
-  });
 })
 
 //app.listen(port, () => console.log(`App listening on port ${port}!`))
