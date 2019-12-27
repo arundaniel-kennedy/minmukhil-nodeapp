@@ -41,7 +41,7 @@ app.post('/mail', function (req, res) {
       from: 'minmukhiltechnologies@gmail.com',
       to: 'minmukhiltechnologies@gmail.com',
       subject: c.subject,
-      text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage : '+c.msg
+      text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage :\n '+c.msg
     };
 
     transporter.sendMail(mailOptions, function(error, info){
