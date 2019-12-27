@@ -1,0 +1,13 @@
+{
+  "hosting": {
+    "public": "public",
+    "rewrites":[{
+        "source": "/mail",
+        "function": "app"
+      }],
+    "ignore": [
+      "firebase.json",
+      "**/.*"
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+const functions = require('firebase-functions');
+var http = require('http')
+var nodemailer = require('nodemailer')
+var express = require('express')
+var cors = require('cors')
+var bodyParser = require('body-parser');
+var url = require('url');
+
+// // Create and Deploy Your First Cloud Functions
+// // https://firebase.google.com/docs/functions/write-firebase-functions
+//
+// exports.helloWorld = functions.https.onRequest((request, response) => {
+//  response.send("Hello from Firebase!");
+// });
+
+var app = express();
+//const port = 5000
+
+app.use(bodyParser.json()); // support json encoded bodies
+app.use(bodyParser.urlencoded({ extended: true })); // support encoded bodies
+app.use(cors());
+
+app.post('/mail', function (req, res) {
+  try{
+    res.writeHead(200, {'Content-Type': 'application/json'});
+    //res.end('Hello World!');
+
+    var c = req.body;
+
+    //var c = q.query;
+    console.log(c);
+    //console.log(req);
+
+  }catch(e){
+    res.end("error");
+  }
+
+  var transporter = nodemailer.createTransport({
+    service: 'gmail',
+    auth: {
+      user: 'minmukhiltechnologies@gmail.com',
+      pass: 'Maya$123'
+    }
+  });
+
+  var mailOptions = {
+    from: 'minmukhiltechnologies@gmail.com',
+    to: 'arundaniel99@gmail.com',
+    subject: c.subject,
+    text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage : '+c.msg
+  };
+
+  transporter.sendMail(mailOptions, function(error, info){
+    if (error) {
+      console.log(error);
+      res.end('error1 '+error);
+    } else {
+      console.log(info.response);
+      res.end('Email sent: ' + info.response);
+    }
+  });
+})
+
+//app.listen(port, () => console.log(`App listening on port ${port}!`))
+
+exports.app = functions.https.onRequest(app);
