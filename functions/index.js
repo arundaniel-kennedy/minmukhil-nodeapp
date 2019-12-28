@@ -13,6 +13,8 @@ var url = require('url');
 //  response.send("Hello from Firebase!");
 // });
 
+var lock = '1';
+var weblock = '1';
 var app = express();
 //const port = 5000
 
@@ -22,40 +24,64 @@ app.use(bodyParser.json()); // support json encoded bodies
 app.use(bodyParser.urlencoded({ extended: true })); // support encoded bodies
 
 app.post('/mail', function (req, res) {
-  try{
-    res.writeHead(200, {'Content-Type': 'application/json'});
+  if(lock==='1'){
+    try{
+      res.writeHead(200, {'Content-Type': 'application/json'});
 
-    var c = req.body;
-    console.log(c);
-    //console.log(req);
+      var c = req.body;
+      console.log(c);
+      //console.log(req);
 
-    var transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: 'minmukhiltechnologies@gmail.com',
-        pass: 'Maya$123'
-      }
-    });
+      var transporter = nodemailer.createTransport({
+        service: 'gmail',
+        auth: {
+          user: 'minmukhiltechnologies@gmail.com',
+          pass: 'Maya$123'
+        }
+      });
 
-    var mailOptions = {
-      from: 'minmukhiltechnologies@gmail.com',
-      to: 'minmukhiltechnologies@gmail.com',
-      subject: c.subject,
-      text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage :\n '+c.msg
-    };
+      var mailOptions = {
+        from: 'minmukhiltechnologies@gmail.com',
+        to: 'minmukhiltechnologies@gmail.com',
+        subject: c.subject,
+        text: 'Name : '+c.name+'\n\nEmail : '+c.email+'\n\nPhone : '+c.phone+'\n\nAddress :\n '+c.addr+'\n\nMessage :\n '+c.msg
+      };
 
-    transporter.sendMail(mailOptions, function(error, info){
-      if (error) {
-        console.log(error);
-        res.end('error1 '+error);
-      } else {
-        console.log(info.response);
-        res.end('Email sent: ' + info.response);
-      }
-    });
-  }catch(e){
-    res.end("error "+e);
+      transporter.sendMail(mailOptions, function(error, info){
+        if (error) {
+          console.log(error);
+          res.end('error1 '+error);
+        } else {
+          console.log(info.response);
+          res.end('Email sent: ' + info.response);
+        }
+      });
+    }catch(e){
+      res.end("error "+e);
+    }
+  }else{
+    res.end("error2");
   }
+})
+
+app.get('/lock', function (req, res) {
+  res.writeHead(200, {'Content-Type': 'application/json'});
+  lock = req.param('lock');
+  res.end(lock);
+})
+
+app.get('/weblock', function (req, res) {
+  res.writeHead(200, {'Content-Type': 'application/json'});
+  weblock = req.param('weblock');
+  res.end(weblock);
+})
+
+app.get('/lockcheck', function (req, res) {
+  res.end(lock);
+})
+
+app.get('/webcheck', function (req, res) {
+  res.end(weblock);
 })
 
 //app.listen(port, () => console.log(`App listening on port ${port}!`))
